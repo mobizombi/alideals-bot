@@ -98,6 +98,10 @@ export const config = {
     // in POST_TZ. e.g. "12-14:3,20-23:6" = 3 deals over lunch, 6 in the evening.
     slots: parseSlots(opt('POST_SLOTS', '')),
     minGapMinutes: num('POST_MIN_GAP_MINUTES', 20),
+    // If a run starts before the next slot, wait up to this many minutes
+    // for it to open, then post the remaining quota. Covers GitHub cron
+    // firing early (or the only tick of the day landing just before a slot).
+    slotWaitMinutes: num('POST_SLOT_WAIT_MINUTES', 150),
   },
   // Active hours, evaluated in POST_TZ so it stays correct across DST. Posts
   // only go out when the local hour is in [start, end). end=24 means through 23:59.

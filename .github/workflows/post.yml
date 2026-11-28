@@ -4,14 +4,23 @@ name: Post AliExpress deal
 # commits the updated dedupe file back so products aren't repeated.
 on:
   schedule:
-    # Peak-time posting (Adam, 28 Nov 2026): 8-10 curated deals/day at lunch
-    # and 20:00-23:00 Israel. GitHub cron is UTC, DST-unaware AND throttled
-    # (most ticks get dropped or fire hours late), so these are just wake-ups
-    # covering both UTC+2 and UTC+3. The code (`slots` command) decides: a run
-    # inside a POST_SLOTS slot posts that slot's REMAINING quota, spaced out,
-    # and exits. Runs outside a slot, or after the quota is met, do nothing.
-    - cron: '7,37 9-11 * * *'   # lunch slot 12:00-14:00 Israel
-    - cron: '7,37 17-20 * * *'  # evening slot 20:00-23:00 Israel
+    # Peak-time posting: 9 curated deals/day (3 lunch, 6 evening) Israel time.
+    # GitHub cron is UTC, DST-unaware, and heavily throttled (often 1 fire per
+    # day, on a busy :00/:30, or dropped entirely). Use a few offset-minute
+    # anchors that start BEFORE each slot in both UTC+2 and UTC+3. The code
+    # waits up to POST_SLOT_WAIT_MINUTES for the slot to open, then posts the
+    # remaining quota spaced out. Mid-slot backups catch a dropped first tick.
+    # Lunch 12:00-14:00 IST = 10-12 UTC winter / 9-11 UTC summer.
+    - cron: '19 8 * * *'    # ~2h / ~1h before lunch
+    - cron: '41 9 * * *'    # backup approaching / in summer lunch
+    - cron: '13 10 * * *'   # inside lunch (both DST)
+    - cron: '47 11 * * *'   # late lunch backup (winter)
+    # Evening 20:00-23:00 IST = 18-21 UTC winter / 17-20 UTC summer.
+    - cron: '17 16 * * *'   # ~2h / ~1h before evening
+    - cron: '53 17 * * *'   # just before / inside evening
+    - cron: '11 18 * * *'   # inside evening (both DST)
+    - cron: '29 19 * * *'   # mid-evening backup
+    - cron: '43 20 * * *'   # late evening backup (winter)
   workflow_dispatch:
     inputs:
       mode:
@@ -36,8 +45,8 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    # An evening slot spreads 6 posts over up to 3 hours.
-    timeout-minutes: 200
+    # Pre-slot wait (up to 150 min) + an evening slot of up to 3 hours.
+    timeout-minutes: 360
     steps:
       # Check out the branch TIP (not the trigger SHA) so a queued run sees the
       # dedupe/deals data the previous run committed.
@@ -78,6 +87,7 @@ jobs:
           IMAGES_PER_POST: '1'
           POST_SLOTS: '12-14:3,20-23:6'
           POST_MIN_GAP_MINUTES: '20'
+          POST_SLOT_WAIT_MINUTES: '150'
           POST_WINDOW_START: '8'
           POST_WINDOW_END: '24'
           POST_TZ: Asia/Jerusalem

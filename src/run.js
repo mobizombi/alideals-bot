@@ -137,6 +137,21 @@ export function currentSlot(now = new Date()) {
   return config.posting.slots.find((s) => hour >= s.start && hour < s.end) || null;
 }
 
+/** Minutes from `now` until `hour`:00 in POST_TZ. Negative if that hour has passed. */
+export function minutesUntilHour(hour, now = new Date()) {
+  const { hour: h, minute } = localParts(now);
+  return hour * 60 - (h * 60 + minute);
+}
+
+/** The next slot that starts later today, or null (does not wrap past midnight). */
+export function nextSlot(now = new Date()) {
+  const { hour, minute } = localParts(now);
+  const nowMin = hour * 60 + minute;
+  return config.posting.slots
+    .filter((s) => s.start * 60 > nowMin)
+    .sort((a, b) => a.start - b.start)[0] || null;
+}
+
 /** How many deals already went out today inside this slot (from data/deals.json). */
 function postedInSlot(slot, now = new Date()) {
   const today = localParts(now).date;
@@ -154,18 +169,36 @@ function minutesLeft(slot, now = new Date()) {
 }
 
 /**
- * Peak-time posting. GitHub's cron is throttled and often hours late, so we
- * do not rely on its timing: any run that lands inside a slot posts the
- * slot's REMAINING quota (counted from deals.json), spread evenly over the
- * time left, then exits. Later runs in the same slot find the quota met.
+ * Peak-time posting. GitHub's cron is throttled, often late, and frequently
+ * drops ticks, so we do not rely on a tick landing inside the slot:
+ * - If we are already in a slot, post the remaining quota, spread over the
+ *   time left, then exit. Later runs in the same slot find the quota met.
+ * - If we are early, wait up to POST_SLOT_WAIT_MINUTES for the next slot
+ *   today to open, then do the same. Today's 19:28 IST run (32 min early)
+ *   would have posted the evening batch instead of exiting.
  */
 export async function runSlots() {
-  const slot = currentSlot();
+  let slot = currentSlot();
   const stamp = new Date().toISOString();
   if (!slot) {
-    const { hour } = localParts();
-    console.log(`[${stamp}] not in a posting slot (local hour ${hour}, slots ${JSON.stringify(config.posting.slots)}); skipping.`);
-    return 0;
+    const upcoming = nextSlot();
+    const wait = upcoming ? minutesUntilHour(upcoming.start) : null;
+    const cap = config.posting.slotWaitMinutes;
+    if (!upcoming || wait == null || wait > cap) {
+      const { hour } = localParts();
+      const why = !upcoming
+        ? 'no slot later today'
+        : `next slot ${upcoming.start}:00 is in ${wait} min (cap ${cap})`;
+      console.log(`[${stamp}] not in a posting slot (local hour ${hour}, ${why}, slots ${JSON.stringify(config.posting.slots)}); skipping.`);
+      return 0;
+    }
+    console.log(`[${stamp}] ${wait} min early for slot ${upcoming.start}-${upcoming.end}; waiting (cap ${cap} min).`);
+    await sleep(wait * 60 * 1000);
+    slot = currentSlot();
+    if (!slot) {
+      console.log(`[${new Date().toISOString()}] waited but still not in a slot; skipping.`);
+      return 0;
+    }
   }
   let remaining = slot.quota - postedInSlot(slot);
   console.log(`[${stamp}] slot ${slot.start}-${slot.end} quota ${slot.quota}, remaining ${remaining}.`);
