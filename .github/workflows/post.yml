@@ -24,27 +24,55 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'slots = normal peak-time run; post = post N now (ignores slots); preview = print captions, post nothing'
+        description: 'slots = normal peak-time run; post = post N now (ignores slots); preview = print captions, post nothing; relay = sleep, then dispatch the evening slots run'
         required: false
         default: slots
         type: choice
-        options: [slots, post, preview]
+        options: [slots, post, preview, relay]
       count:
         description: 'How many deals for post/preview'
         required: false
         default: '1'
 
-# Allow the job to push the updated data/posted.json back to the repo.
+# contents: push the updated data/posted.json back to the repo.
+# actions: let GITHUB_TOKEN dispatch workflow_dispatch runs (the evening relay;
+# workflow_dispatch is GitHub's allowed exception, no PAT needed).
 permissions:
   contents: write
-
-concurrency:
-  group: post-deal
-  cancel-in-progress: false
+  actions: write
 
 jobs:
-  post:
+  relay:
+    # Evening relay: since ~7 Dec GitHub cron no longer lands 11-20 UTC, so the
+    # lunch run hands off to this job, which sleeps and dispatches the evening run.
+    if: github.event.inputs.mode == 'relay'
     runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: post-relay
+      cancel-in-progress: false
+    steps:
+      - name: Sleep until ~19:00 Asia/Jerusalem, then dispatch the slots run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(TZ=Asia/Jerusalem date +%s)
+          target=$(TZ=Asia/Jerusalem date -d 'today 19:00' +%s)
+          wait=$(( target - now ))
+          if [ "$wait" -gt 19800 ]; then   # more than 330 min: hop once more
+            sleep 19800
+            gh workflow run post.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f mode=relay
+            exit 0
+          fi
+          if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+          gh workflow run post.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f mode=slots
+
+  post:
+    if: github.event.inputs.mode != 'relay'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: post-deal
+      cancel-in-progress: false
     # Pre-slot wait (up to 150 min) + an evening slot of up to 3 hours.
     timeout-minutes: 360
     steps:
@@ -88,6 +116,8 @@ jobs:
           POST_SLOTS: '12-14:3,20-23:6'
           POST_MIN_GAP_MINUTES: '20'
           POST_SLOT_WAIT_MINUTES: '150'
+          # Carry up to 3 unposted deals from the previous slot (cron drops).
+          POST_CATCHUP_MAX: '3'
           POST_WINDOW_START: '8'
           POST_WINDOW_END: '24'
           POST_TZ: Asia/Jerusalem
@@ -132,5 +162,26 @@ jobs:
           git add -A
           git commit -qm "site: rebuild $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+
+      # After a lunch-window slots run, start the evening relay once per day.
+      - name: Hand off to the evening relay
+        if: success() && (github.event.inputs.mode || 'slots') == 'slots'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          h=$(TZ=Asia/Jerusalem date +%-H)
+          if [ "$h" -ge 11 ] && [ "$h" -lt 17 ]; then
+            today=$(date -u +%F)
+            if gh run list -R "$GITHUB_REPOSITORY" -w post.yml -e workflow_dispatch \
+                 --created "$today" --json databaseId -q '.[].databaseId' | grep -q .; then
+              echo "A workflow_dispatch run already exists today; no relay."
+            else
+              gh workflow run post.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f mode=relay
+              echo "Evening relay dispatched."
+            fi
+          else
+            echo "Local hour $h: not a lunch-window run; no relay."
+          fi
 
 # (registered 1782905506)

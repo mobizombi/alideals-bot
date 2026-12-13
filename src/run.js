@@ -162,6 +162,27 @@ function postedInSlot(slot, now = new Date()) {
   }).length;
 }
 
+/**
+ * Unposted quota of the slot before `slot` (wraps to yesterday's last slot),
+ * capped at POST_CATCHUP_MAX (0 = off). `deals` is injectable for tests.
+ */
+export function missedFromPreviousSlot(slot, now = new Date(), deals = null) {
+  const max = config.posting.catchupMax;
+  if (!max) return 0;
+  const slots = [...config.posting.slots].sort((a, b) => a.start - b.start);
+  const i = slots.findIndex((s) => s.start === slot.start);
+  if (i < 0) return 0;
+  const prev = i > 0 ? slots[i - 1] : slots[slots.length - 1];
+  const day = i > 0 ? now : new Date(now.getTime() - 24 * 3600 * 1000);
+  const date = localParts(day).date;
+  const done = (deals || loadDeals()).filter((d) => {
+    if (!d.postedAt) return false;
+    const p = localParts(new Date(d.postedAt));
+    return p.date === date && p.hour >= prev.start && p.hour < prev.end;
+  }).length;
+  return Math.min(max, Math.max(0, prev.quota - done));
+}
+
 /** Minutes left until the slot closes. */
 function minutesLeft(slot, now = new Date()) {
   const { hour, minute } = localParts(now);
@@ -200,8 +221,12 @@ export async function runSlots() {
       return 0;
     }
   }
-  let remaining = slot.quota - postedInSlot(slot);
-  console.log(`[${stamp}] slot ${slot.start}-${slot.end} quota ${slot.quota}, remaining ${remaining}.`);
+  // Catch-up: carry up to POST_CATCHUP_MAX unposted deals from the previous
+  // slot (yesterday's evening for lunch, today's lunch for evening). GitHub
+  // cron drops whole afternoons, so a missed slot should not be a lost day.
+  const catchup = missedFromPreviousSlot(slot);
+  let remaining = slot.quota + catchup - postedInSlot(slot);
+  console.log(`[${stamp}] slot ${slot.start}-${slot.end} quota ${slot.quota} + catch-up ${catchup}, remaining ${remaining}.`);
   let posted = 0;
   let misses = 0;
   while (remaining > 0 && minutesLeft(slot) > 0 && misses < 3) {

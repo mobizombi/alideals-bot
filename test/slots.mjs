@@ -10,8 +10,9 @@ process.env.TG_CHANNEL = '@test';
 process.env.POST_SLOTS = '12-14:3,20-23:6';
 process.env.POST_SLOT_WAIT_MINUTES = '150';
 process.env.POST_TZ = 'Asia/Jerusalem';
+process.env.POST_CATCHUP_MAX = '3';
 
-const { currentSlot, nextSlot, minutesUntilHour } = await import('../src/run.js');
+const { currentSlot, nextSlot, minutesUntilHour, missedFromPreviousSlot } = await import('../src/run.js');
 const { config } = await import('../src/config.js');
 
 let pass = 0;
@@ -108,6 +109,26 @@ function atIST(isoLocal) {
   assert.strictEqual(upcoming.start, 20);
   assert.strictEqual(minutesUntilHour(upcoming.start, summer), 32);
   ok('summer DST: 19:28 IDT is still 32 min early for evening');
+}
+
+{
+  // Catch-up (POST_CATCHUP_MAX=3). Slots: lunch 12-14:3, evening 20-23:6.
+  const [lunch, evening] = config.posting.slots;
+  const d = (iso) => ({ id: iso, postedAt: new Date(iso + '+02:00').toISOString() });
+  assert.strictEqual(config.posting.catchupMax, 3);
+  // Evening 13 Dec: lunch posted only 1 of 3 -> carry 2.
+  assert.strictEqual(missedFromPreviousSlot(evening, atIST('2026-12-13T20:30:00'), [d('2026-12-13T12:30:00')]), 2);
+  // Evening: lunch fully posted -> 0.
+  assert.strictEqual(missedFromPreviousSlot(evening, atIST('2026-12-13T20:30:00'),
+    [d('2026-12-13T12:05:00'), d('2026-12-13T12:40:00'), d('2026-12-13T13:20:00')]), 0);
+  // Lunch 13 Dec: yesterday's evening posted nothing -> 6 missed, capped at 3.
+  assert.strictEqual(missedFromPreviousSlot(lunch, atIST('2026-12-13T12:10:00'), []), 3);
+  // Lunch: yesterday's evening posted 4 of 6 -> 2. Today's posts do not count.
+  assert.strictEqual(missedFromPreviousSlot(lunch, atIST('2026-12-13T12:10:00'),
+    [d('2026-12-12T20:10:00'), d('2026-12-12T20:50:00'), d('2026-12-12T21:30:00'), d('2026-12-12T22:10:00'), d('2026-12-13T12:05:00')]), 2);
+  // Posts outside the previous slot's hours are ignored (19:59 is not evening).
+  assert.strictEqual(missedFromPreviousSlot(evening, atIST('2026-12-13T20:30:00'), [d('2026-12-13T11:59:00'), d('2026-12-13T14:00:00')]), 3);
+  ok('catch-up: carries unposted quota of the previous slot, capped at 3');
 }
 
 console.log(`\nAll ${pass} slot tests passed.`);
