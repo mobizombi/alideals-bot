@@ -1,4 +1,6 @@
 name: Post AliExpress deal
+# Relay runs carry their slot in the title; scripts/relay.sh uses it to start each relay once a day.
+run-name: ${{ github.event.inputs.mode == 'relay' && format('Relay to {0}', github.event.inputs.slot) || 'Post AliExpress deal' }}
 
 # Free hosting via GitHub Actions: this runs on a schedule, posts a deal, and
 # commits the updated dedupe file back so products aren't repeated.
@@ -24,7 +26,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'slots = normal peak-time run; post = post N now (ignores slots); preview = print captions, post nothing; relay = sleep, then dispatch the evening slots run'
+        description: 'slots = normal peak-time run; post = post N now (ignores slots); preview = print captions, post nothing; relay = sleep until just before the chosen slot, then start the slots run'
         required: false
         default: slots
         type: choice
@@ -33,6 +35,12 @@ on:
         description: 'How many deals for post/preview'
         required: false
         default: '1'
+      slot:
+        description: 'relay mode only: which slot to wait for'
+        required: false
+        default: evening
+        type: choice
+        options: [lunch, evening]
 
 # contents: push the updated data/posted.json back to the repo.
 # actions: let GITHUB_TOKEN dispatch workflow_dispatch runs (the evening relay;
@@ -43,8 +51,9 @@ permissions:
 
 jobs:
   relay:
-    # Evening relay: since ~7 Dec GitHub cron no longer lands 11-20 UTC, so the
-    # lunch run hands off to this job, which sleeps and dispatches the evening run.
+    # GitHub cron stopped landing before the slots (evening since ~7 Dec, lunch since
+    # 17 Dec), so an overnight run starts the lunch relay and the lunch run starts the
+    # evening relay. The relay sleeps, then dispatches the slots run.
     if: github.event.inputs.mode == 'relay'
     runs-on: ubuntu-latest
     timeout-minutes: 350
@@ -52,20 +61,14 @@ jobs:
       group: post-relay
       cancel-in-progress: false
     steps:
-      - name: Sleep until ~19:00 Asia/Jerusalem, then dispatch the slots run
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Wait for the slot, then dispatch the slots run
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          now=$(TZ=Asia/Jerusalem date +%s)
-          target=$(TZ=Asia/Jerusalem date -d 'today 19:00' +%s)
-          wait=$(( target - now ))
-          if [ "$wait" -gt 19800 ]; then   # more than 330 min: hop once more
-            sleep 19800
-            gh workflow run post.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f mode=relay
-            exit 0
-          fi
-          if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
-          gh workflow run post.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f mode=slots
+          SLOT: ${{ github.event.inputs.slot || 'evening' }}
+        run: scripts/relay.sh wait "$SLOT"
 
   post:
     if: github.event.inputs.mode != 'relay'
@@ -163,25 +166,12 @@ jobs:
           git commit -qm "site: rebuild $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
 
-      # After a lunch-window slots run, start the evening relay once per day.
-      - name: Hand off to the evening relay
+      # Start the relay for the next slot, once per slot per day.
+      - name: Hand off to the next slot's relay
         if: success() && (github.event.inputs.mode || 'slots') == 'slots'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          h=$(TZ=Asia/Jerusalem date +%-H)
-          if [ "$h" -ge 11 ] && [ "$h" -lt 17 ]; then
-            today=$(date -u +%F)
-            if gh run list -R "$GITHUB_REPOSITORY" -w post.yml -e workflow_dispatch \
-                 --created "$today" --json databaseId -q '.[].databaseId' | grep -q .; then
-              echo "A workflow_dispatch run already exists today; no relay."
-            else
-              gh workflow run post.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f mode=relay
-              echo "Evening relay dispatched."
-            fi
-          else
-            echo "Local hour $h: not a lunch-window run; no relay."
-          fi
+        run: scripts/relay.sh handoff
 
 # (registered 1782905506)
