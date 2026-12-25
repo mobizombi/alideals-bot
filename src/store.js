@@ -77,3 +77,24 @@ export function recordDeal(deal, { source = 'ali', postedAt = new Date().toISOSt
   fs.mkdirSync(path.dirname(DEALS_FILE), { recursive: true });
   fs.writeFileSync(DEALS_FILE, JSON.stringify({ deals: trimmed }, null, 1));
 }
+
+const words = (t = '') => new Set((String(t).toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).filter((w) => w.length > 2));
+const imageName = (u = '') => String(u).split('?')[0].split('/').pop();
+
+/**
+ * The same product is often listed by several sellers under different ids, so the id
+ * check alone lets it through twice. True when a deal posted in the last `days` has
+ * the same photo or a nearly identical title.
+ */
+export function looksLikeRecent(p, { days = 60, now = new Date(), deals = null } = {}) {
+  const a = words(p.title);
+  const img = imageName(p.image);
+  return (deals || loadDeals()).some((d) => {
+    if (d.id === String(p.id) || !(now - new Date(d.postedAt) < days * 86400000)) return false;
+    if (img && img === imageName(d.image)) return true;
+    const b = words(d.title);
+    if (a.size < 4 || b.size < 4) return false;
+    const same = [...a].filter((w) => b.has(w)).length;
+    return same / (a.size + b.size - same) >= 0.8;
+  });
+}
