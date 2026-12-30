@@ -181,7 +181,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: scripts/relay.sh handoff
 
-      - name: Finish: check consumer news workflow
+      - name: "Finish: check consumer news workflow"
         continue-on-error: true
         if: ${{ always() }}
         env:
