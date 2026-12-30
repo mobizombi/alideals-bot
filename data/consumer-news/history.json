@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "id": "2026-12-30-january-utility-increases",
+    "date": "2026-12-30",
+    "status": "pending",
+    "sourceUrl": "https://www.globes.co.il/news/article.aspx?did=1001568007",
+    "reservedAt": "2026-12-30T08:03:05.665Z",
+    "products": [
+      {
+        "id": "1005010706709607",
+        "label": "שקע חכם למדידת צריכת חשמל",
+        "price": 16.69,
+        "url": "https://s.click.aliexpress.com/e/_c3I7AJ6o"
+      },
+      {
+        "id": "1005008097942303",
+        "label": "נורת לד E27",
+        "price": 4.19,
+        "url": "https://s.click.aliexpress.com/e/_c3AWleak"
+      },
+      {
+        "id": "1005007096808809",
+        "label": "ראש מקלחת חוסך מים עם כפתור עצירה",
+        "price": 13.99,
+        "url": "https://s.click.aliexpress.com/e/_c3V58B5q"
+      },
+      {
+        "id": "1005010439478010",
+        "label": "חסכם מסתובב לברז",
+        "price": 10.09,
+        "url": "https://s.click.aliexpress.com/e/_c3xjfKmG"
+      }
+    ]
+  }
+]
