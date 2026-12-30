@@ -1,0 +1,70 @@
+name: Consumer news and deals
+on:
+  schedule:
+    # Sunday, Tuesday, Thursday. Morning discovery first, afternoon publishing after 14:00 Israel time.
+    - cron: '23 5 * * 0,2,4'
+    - cron: '17 12 * * 0,2,4'
+    - cron: '43 15 * * 0,2,4'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'discover = collect news; products = search AliExpress; preview = render without posting; publish = publish a specific queued post now; auto = scheduled behavior'
+        required: false
+        default: discover
+        type: choice
+        options: [discover, products, preview, publish, auto]
+      post_id:
+        description: 'Queue entry id (preview/publish)'
+        required: false
+        default: ''
+      keywords:
+        description: 'products mode: keywords separated by |'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+# Separate from post-deal: the regular deals job can run for several hours.
+concurrency:
+  group: consumer-news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ALI_APP_KEY: ${{ secrets.ALI_APP_KEY }}
+      ALI_APP_SECRET: ${{ secrets.ALI_APP_SECRET }}
+      ALI_TRACKING_ID: ${{ secrets.ALI_TRACKING_ID }}
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_CHANNEL: ${{ secrets.TG_CHANNEL }}
+      TARGET_LANGUAGE: EN
+      TARGET_CURRENCY: ILS
+      SHIP_TO_COUNTRY: IL
+      MAX_PRICE: '120'
+      MODE: ${{ github.event_name == 'schedule' && 'auto' || github.event.inputs.mode || 'discover' }}
+      POST_ID: ${{ github.event.inputs.post_id }}
+      KEYWORDS_INPUT: ${{ github.event.inputs.keywords }}
+      DETAIL_TEST: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node test/consumer-news.mjs
+      - name: Discover, preview or reserve a post
+        run: node src/consumer-news.js "$MODE"
+      - name: Save candidates and reserve publication
+        run: scripts/consumer-news-save.sh
+      - name: Send reserved post to Telegram
+        if: success()
+        run: node src/consumer-news.js send
+      - name: Save publication result
+        if: always()
+        run: scripts/consumer-news-save.sh

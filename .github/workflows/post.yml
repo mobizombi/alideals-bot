@@ -91,6 +91,13 @@ jobs:
 
       - run: npm ci
 
+      - name: Start consumer news workflow if due
+        continue-on-error: true
+        if: ${{ success() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/consumer-news-trigger.mjs
+
       - name: Post deal(s)
         env:
           ALI_APP_KEY: ${{ secrets.ALI_APP_KEY }}
@@ -175,3 +182,11 @@ jobs:
         run: scripts/relay.sh handoff
 
 # (registered 1782905506)
+
+      - name: Finish: check consumer news workflow
+        continue-on-error: true
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/consumer-news-trigger.mjs
+

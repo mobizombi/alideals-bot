@@ -132,6 +132,19 @@ export async function queryProducts({
   return extractProducts(json).map(normalize);
 }
 
+/** Current details for specific products, used to refresh prices of reviewed picks. */
+export async function queryProductDetails(ids) {
+  const { targeting, ali } = config;
+  const json = await call('aliexpress.affiliate.productdetail.get', {
+    product_ids: ids.join(','),
+    tracking_id: ali.trackingId,
+    target_language: targeting.language,
+    target_currency: targeting.currency,
+    country: targeting.shipTo,
+  });
+  return extractProducts(json).map(normalize);
+}
+
 /** Turn a raw product/detail URL into a tracked affiliate promotion link. */
 export async function generateAffiliateLink(sourceUrl) {
   const json = await call('aliexpress.affiliate.link.generate', {

@@ -1,0 +1,349 @@
+{
+  "date": "2026-12-30",
+  "collectedAt": "2026-12-30T07:59:54.319Z",
+  "note": "Unverified discovery list. Open and verify the original article before writing a post.",
+  "feeds": [
+    {
+      "name": "Globes",
+      "count": 15
+    },
+    {
+      "name": "Ynet",
+      "count": 30
+    },
+    {
+      "name": "Globes news search",
+      "count": 31
+    },
+    {
+      "name": "Ynet news search",
+      "count": 42
+    },
+    {
+      "name": "TheMarker",
+      "count": 87
+    },
+    {
+      "name": "Calcalist",
+      "count": 0,
+      "error": "HTTP 503"
+    },
+    {
+      "name": "gov.il",
+      "count": 71
+    }
+  ],
+  "candidates": [
+    {
+      "title": "בעלות של 150 מיליון שקל: נדחתה התייקרות התחבורה הציבורית - גלובס",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBFUXZMVGNXdVpMTXJZWWRQcGJPVW5lcFRZdUpLbUlPWF9vaVhXVm5kVmhNTnVuNUJSMHZTYlVPMlVvaVZUeWg5TjNQR2NKNVFnaTYyaHBCc3JUNHdreDZMQ0NJN3FJMmJz?oc=5",
+      "description": "בעלות של 150 מיליון שקל: נדחתה התייקרות התחבורה הציבורית &nbsp;&nbsp; גלובס",
+      "publishedAt": "2026-12-29T11:43:20.000Z",
+      "source": "גלובס",
+      "feed": "Globes news search",
+      "topics": [
+        "food",
+        "transport"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "Course: צרכנות וקניות - GOV.IL",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9nZUhNQVhLTGxPUTRsUWNSc3lmQWNaRVVIVTM5VS11SVQwUTV3QUZPOHV0YlpUM0tSMTVTaGR3R19feG5vaEJhOHNQSTBYc1pqZ1NlR19CZ0lWN2IwX2xwNncyME5JSGozX2VaTGJRZzZlTTcyUlFOQmxyeGhjRDg?oc=5",
+      "description": "Course: צרכנות וקניות &nbsp;&nbsp; GOV.IL",
+      "publishedAt": "2026-12-28T13:35:47.000Z",
+      "source": "GOV.IL",
+      "feed": "gov.il",
+      "topics": [
+        "food",
+        "shopping"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "הסוף לשקיות החלב בישראל: תנובה תפסיק לייצר אותן החל ב-2027 - קמעונות וצרכנות - TheMarker - TheMarker",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZHJuSE1HZUV0MFBpSUZ4Y2dqUnV3RzdEQmhBQWFKYTlRU0k3eEhvaXVRUXNBTEQ5ZHpWZ210MUUwM0NMRXNlMFY2aXBlMlJnMVJGcm5QbXM0aGxnUWNWZlZXQmZRTTFDRG1xaVE1bHNuTU50MlctVW1pdjhxX2l2VENMUlVwNS1mOEEtTGg3SzBSS1pZNUNFZw?oc=5",
+      "description": "הסוף לשקיות החלב בישראל: תנובה תפסיק לייצר אותן החל ב-2027 - קמעונות וצרכנות - TheMarker &nbsp;&nbsp; TheMarker",
+      "publishedAt": "2026-12-28T10:00:00.000Z",
+      "source": "TheMarker",
+      "feed": "TheMarker",
+      "topics": [
+        "food",
+        "shopping"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "Cours : צרכנות וקניות - GOV.IL",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1FME80UFBXdFNodmNMR0I2ZzVvNVZVWXZYMS11MWtaQzRpUHdfem9lMzhnQkd3TDBWTVE0M1JZUkJDU3Z0MzdVTkV0MG9UcjB2LXduTm4td2IzU1J2QW0tRU5kM05LeXdxOEZwdUowS3l1enhjOEFKVzhMU1NlMGc?oc=5",
+      "description": "Cours : צרכנות וקניות &nbsp;&nbsp; GOV.IL",
+      "publishedAt": "2026-12-28T09:32:34.000Z",
+      "source": "GOV.IL",
+      "feed": "gov.il",
+      "topics": [
+        "food",
+        "shopping"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "Sección: . | צרכנות וקניות - GOV.IL",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9GQU9HTy1sSHFGYWI4OFpaUWRfZ19laDB3WlMzblh1M01OZU9raW1fZVVYd2pweTJiRkZXM2Q4UlhGWlU2eFpkY3lzeEh4NVBxUVdFRDdDY2ZXVUkyTDJBWmplT1JQVzhHOG5objh1T1FSS2E4bUlN?oc=5",
+      "description": "Sección: . | צרכנות וקניות &nbsp;&nbsp; GOV.IL",
+      "publishedAt": "2026-12-28T09:12:01.000Z",
+      "source": "GOV.IL",
+      "feed": "gov.il",
+      "topics": [
+        "food",
+        "shopping"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "المساق: צרכנות וקניות، القسم - GOV.IL",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5nUGp0Q05IWnpKUlhHMzNHX3ZOZmx6QWNXcHNuQVIyaTRoTi1VWTI4RkVUdzRWcVhodkVreVlQRlRIT1ZfTUZqaUg3bzlLR3pzaXl6UXRFdnI4eENxd2l4N0lnNlYtSGw1UmxWLXpfSEl6ZEp3d3V3?oc=5",
+      "description": "المساق: צרכנות וקניות، القسم &nbsp;&nbsp; GOV.IL",
+      "publishedAt": "2026-12-28T04:10:16.000Z",
+      "source": "GOV.IL",
+      "feed": "gov.il",
+      "topics": [
+        "food",
+        "shopping"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "קורס: צרכנות וקניות - GOV.IL",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9UbUx1RFRsY1RnQkJYVlVCTnZXODFmRjN5U0I2dEF6TlpzYnIxcEpyT3VjelZsOXlHR0dxX3BscXJkb21MTFZHTHZiZ3A3ZHhleHpGdFcxdkJ5b3dza1Vza05nVjAwZy1TM0hYQmNYenhlZw?oc=5",
+      "description": "קורס: צרכנות וקניות &nbsp;&nbsp; GOV.IL",
+      "publishedAt": "2026-12-28T03:47:58.000Z",
+      "source": "GOV.IL",
+      "feed": "gov.il",
+      "topics": [
+        "food",
+        "shopping"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "Section : סרטוני קניות | צרכנות וקניות - GOV.IL",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5ybC12QUcxYnplbXVyeGY1UTY0dmxqbl9UMDFKMTlvVDJaRVBiVjU0UHNCUnF5b3ZoOVYxeHRqaUVTN1d6cEJEZTdpclFVN0Jlc3hWN0RXM0ItNjdYakFsM282c3h3OHloRXFCUE95czVHaW9sREsw?oc=5",
+      "description": "Section : סרטוני קניות | צרכנות וקניות &nbsp;&nbsp; GOV.IL",
+      "publishedAt": "2026-12-28T02:06:26.000Z",
+      "source": "GOV.IL",
+      "feed": "gov.il",
+      "topics": [
+        "food",
+        "shopping"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "קורס: צרכנות וקניות, יחידת־הוראה: סרטוני קניות - gov.il",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB0ajJfbi16VTBKanh4bk5OdERUc1UyS0lIOXlJWXZPTDRYbDlZU2U4U3JyVVdrNmRvTGs0ZTk5bnFfTEpabEFaQmI5QkhiQ3o3UDc4b2ZCQW1lMm5WSmhjMlhja3hjd29DZjh3bw?oc=5",
+      "description": "קורס: צרכנות וקניות, יחידת־הוראה: סרטוני קניות &nbsp;&nbsp; gov.il",
+      "publishedAt": "2026-12-28T01:36:06.000Z",
+      "source": "gov.il",
+      "feed": "gov.il",
+      "topics": [
+        "food",
+        "shopping"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "المقرر: צרכנות וקניות - GOV.IL",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5IWXZHZnRrajJoc2FORWJkNzZIdHNtTWRuY3dxc3VKODRGNVV2d0VxM0NlUmo0M3Yza3BfYUd6Yks3VUF4LUZ3YXFpdzNSNWZxZjYtS082ZWk2TF94VmstTDkta0NMV0xWX2FCUUxKM0JEZw?oc=5",
+      "description": "المقرر: צרכנות וקניות &nbsp;&nbsp; GOV.IL",
+      "publishedAt": "2026-12-28T01:33:46.000Z",
+      "source": "GOV.IL",
+      "feed": "gov.il",
+      "topics": [
+        "food",
+        "shopping"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "ביטחון המזון לפני יוקר המחיה: כך השתנו סדרי העדיפויות במשרד החקלאות - Ynet",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9kWlVXZGVFdHB1Zy16dlc3cE5na1p6YTdUc1pSM0hoZ1RrYTJCeUZHR0NRclFQZFVJaGF4V0UwckIzWDloeWN1NWgyZFFWcnZGaXZSTG9BVWN0TEFYUE95LXpET0MxTU9kT3FfdmFB?oc=5",
+      "description": "ביטחון המזון לפני יוקר המחיה: כך השתנו סדרי העדיפויות במשרד החקלאות &nbsp;&nbsp; Ynet",
+      "publishedAt": "2026-12-27T20:56:00.000Z",
+      "source": "Ynet",
+      "feed": "Ynet news search",
+      "topics": [
+        "food",
+        "bills"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "נואשים למכור: הקבלנים חותכים עד 20% דרך מועדוני הצרכנות",
+      "url": "https://www.ynet.co.il/economy/article/yokra15004582",
+      "description": "עם מלאי שיא של 84,580 דירות חדשות לא מכורות, יזמי הנדל\"ן נעזרים במועדוני צרכנות כדי להעיר את השוק עם הנחות ישירות של מאות אלפי שקלים. המרוויחים הגדולים: עמיתי המועדונים - אבל גם רוכש פרטי שיתמקח יכול להשיג הנחה",
+      "publishedAt": "2026-12-30T05:10:29.000Z",
+      "source": "Ynet",
+      "feed": "Ynet",
+      "topics": [
+        "shopping"
+      ],
+      "priority": 4
+    },
+    {
+      "title": "\"אני לא אומר החקלאים לפני יוקר המחיה\": השר התחלף, אבל המסרים לא - TheMarker",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPalc2a002SVVmc0VLTWVMTVQ0cnE1VXd4Q29VdklPWXlWai13dmJvVER5V3VFSXBfbHZoZzktRHVXQ1NtZm9ZWUdhd3lLUmdtOUtVVXA5dEtYeHBnaHFzWHhBazAwZU1hQmd3a3RCN3p0cmd0RWlweEJhSEdmOVVNQVozZ0pHRzN5bmhmVHBZUTFTMTc3WURSNkU3LXBOWVkxc0Rfa19XZUFhTEs1MFE5aE5PQQ?oc=5",
+      "description": "\"אני לא אומר החקלאים לפני יוקר המחיה\": השר התחלף, אבל המסרים לא &nbsp;&nbsp; TheMarker",
+      "publishedAt": "2026-12-30T04:48:00.000Z",
+      "source": "TheMarker",
+      "feed": "TheMarker",
+      "topics": [
+        "bills"
+      ],
+      "priority": 4
+    },
+    {
+      "title": "\"אפילו שזה מיושן\": הכלי שיכול לשמש את ועדת יוקר המחיה של מרידור - TheMarker",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVlZPMFpDLW1RU3U3akFtNll3ZkloSWRoeWlMX29YSE1EeXdLZGFlYUlqaXF6eXh3YlJyaFlrQkR2ajF6ejhvSFdfdjg0amVhV09qOGF4WVdEVHRsd1ExLU1vaW45V3V0cnAxUjFKOElCVkJoeHpDS3RoSFVtXzJhcUZLYnNyX2pJQkZhTE5nRDcxbHNCRVBncU4zbW42Z1o2SlVPWkdZNFc4NUpLaGVrd2dXNA?oc=5",
+      "description": "\"אפילו שזה מיושן\": הכלי שיכול לשמש את ועדת יוקר המחיה של מרידור &nbsp;&nbsp; TheMarker",
+      "publishedAt": "2026-12-30T04:36:00.000Z",
+      "source": "TheMarker",
+      "feed": "TheMarker",
+      "topics": [
+        "bills"
+      ],
+      "priority": 4
+    },
+    {
+      "title": "רשות התחרות: הורדות מחירים לא תמיד מגולגלות לצרכנים - Ynet",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5zbDJmeUZZVDNfZ1QwN2NRa1ZuWDk4NFdPd0UwNHR5Y2d5am9Cd05OZmVpMFhPZ3ZGNVdmbnVwUWk4NjVJOEd3WEg2TTZQVVp6THNvMS1zclRKX3phSkE?oc=5",
+      "description": "רשות התחרות: הורדות מחירים לא תמיד מגולגלות לצרכנים &nbsp;&nbsp; Ynet",
+      "publishedAt": "2026-12-29T07:55:36.000Z",
+      "source": "Ynet",
+      "feed": "Ynet news search",
+      "topics": [
+        "shopping"
+      ],
+      "priority": 4
+    },
+    {
+      "title": "רשות התחרות בדקה: האם רשתות השיווק אחראיות ליוקר המחיה - גלובס",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1fRzBLR1dYeTVzakFIRVlkUFFVUkN5Z24zcXhaM0VRV3pES3hCSXpfV0dyalJpbkpxTl96WmZjTVVSLUJuRVF5dEd2bjM3OHZoYWQ2US1RWUpDN2Jac3kycnJ1UXVVU3pR?oc=5",
+      "description": "רשות התחרות בדקה: האם רשתות השיווק אחראיות ליוקר המחיה &nbsp;&nbsp; גלובס",
+      "publishedAt": "2026-12-29T06:46:21.000Z",
+      "source": "גלובס",
+      "feed": "Globes news search",
+      "topics": [
+        "bills"
+      ],
+      "priority": 4
+    },
+    {
+      "title": "יוקר המחיה? מכירות הסלולריים פרימיום שמחירם מעל 5,000 שקל זינקו ב-41% - YNET",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9zQ2pPVlRSN1FGdW92NWREUUR2al9CMGJZY3N6OTF3b3gwdTNSRWJUelo4WXRXdVJSU2c4T0NYVjJQTW95eUFlRVBncnp4N0V6YXl3OWFmZC1DZnhSdlJ2UXdB?oc=5",
+      "description": "יוקר המחיה? מכירות הסלולריים פרימיום שמחירם מעל 5,000 שקל זינקו ב-41% &nbsp;&nbsp; YNET",
+      "publishedAt": "2026-12-27T22:00:00.000Z",
+      "source": "YNET",
+      "feed": "Ynet news search",
+      "topics": [
+        "bills"
+      ],
+      "priority": 4
+    },
+    {
+      "title": "אנשי השנה: השירות כזכות ולא כמחויבות - \"החשמל כאוויר לנשימה\"",
+      "url": "https://www.ynet.co.il/economy/article/hj233ilxql",
+      "description": "מנכ\"ל חברת החשמל, מאיר שפיגלר, בראיון ללא מעצורים על תרחישי העלטה שהתבדו, רפורמת תעריפי החשמל שלא מגיעה עד לכיס של האזרחים, המאבק בבירוקרטיה וברגולציה, התפקיד המשמעותי שמילאה חברת החשמל במלחמת חרבות ברזל ועל ההישגים המשמעותיים בתחום המקצועי והאנושי. מאת: סער לוי",
+      "publishedAt": "2026-12-30T04:00:00.000Z",
+      "source": "Ynet",
+      "feed": "Ynet",
+      "topics": [
+        "energy"
+      ],
+      "priority": 1
+    },
+    {
+      "title": "אנשי השנה: בונים את הארץ מעל שישה עשורים - כשאתה יוזם ומבצע, אתה שולט בתהליך מא’ עד ת’ - Ynet",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBfczAySDIzZkVlYlp1MmNxMGxQT1N6QVZkUHc0RnRzZHE2djhJajRRREc1VDlKNjQ5czljMm9Ec3NISGpsNExDUVpZVjZxd1pBNHgxRlQtdDcySnZjUFE?oc=5",
+      "description": "אנשי השנה: בונים את הארץ מעל שישה עשורים - כשאתה יוזם ומבצע, אתה שולט בתהליך מא’ עד ת’ &nbsp;&nbsp; Ynet",
+      "publishedAt": "2026-12-30T04:00:00.000Z",
+      "source": "Ynet",
+      "feed": "Ynet news search",
+      "topics": [
+        "shopping"
+      ],
+      "priority": 1
+    },
+    {
+      "title": "שרת האוצר: בניגוד לפרסומים - העלאת מע\"מ לא על הפרק - גלובס",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5rZmlzRnQxLW1pQmw0elI3eDI1ZjZEUXBnMHNHWi1HeXdKei1xSmE3Y0llT2VQRkZpRW9fdVZuSUZrTTc0NHpOdXp4NHVkVlBLQ0JaRDg3cTUydkdwUXBqZ2JrQ0E3bGNa?oc=5",
+      "description": "שרת האוצר: בניגוד לפרסומים - העלאת מע\"מ לא על הפרק &nbsp;&nbsp; גלובס",
+      "publishedAt": "2026-12-29T16:25:28.000Z",
+      "source": "גלובס",
+      "feed": "Globes news search",
+      "topics": [
+        "shopping"
+      ],
+      "priority": 1
+    },
+    {
+      "title": "בניגוד לעצת הנגיד ובכירים באוצר: אבישר בן חורין החליטה לא להעלות את המע\"מ - Ynet",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBPMjM1QmgyX3dmQjhzcF9FdWhaaHlWUkppYU9EQVdrQTVRcmpSS0FpcElOTFNzLVFPSVVVeWk3bmU1VmZTd08xZDlIQ0pJVS0tOG94TjdtQjZzMVJ2YTdZ?oc=5",
+      "description": "בניגוד לעצת הנגיד ובכירים באוצר: אבישר בן חורין החליטה לא להעלות את המע\"מ &nbsp;&nbsp; Ynet",
+      "publishedAt": "2026-12-29T15:06:02.000Z",
+      "source": "Ynet",
+      "feed": "Ynet news search",
+      "topics": [
+        "shopping"
+      ],
+      "priority": 1
+    },
+    {
+      "title": "שרות האוצר והתחבורה הגיעו להסכמות: לא תהיה עלייה במחיר התחבורה הציבורית - Ynet",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5kYnlDSXFCS3dxVDZ6aXdfaTc2UDltUVFmSEJXczRydXRUQ3hSazdPWVdYdG1hMVVIRFZLSHNISGdsVkJVbmg5OGttUzlLRm8wQjRSX0piZVZtSTQtNkE?oc=5",
+      "description": "שרות האוצר והתחבורה הגיעו להסכמות: לא תהיה עלייה במחיר התחבורה הציבורית &nbsp;&nbsp; Ynet",
+      "publishedAt": "2026-12-29T11:38:43.000Z",
+      "source": "Ynet",
+      "feed": "Ynet news search",
+      "topics": [
+        "transport"
+      ],
+      "priority": 1
+    },
+    {
+      "title": "א-סימטריה בהעברת שינויים במחיר הסיטונאי אל המחיר לצרכן בקמעונאות המזון בישראל רשות התחרות - GOV.IL",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBvRTh2MHdaN3czUTF1Q3hnUmNMcV8wRG82eWxic09OTEM5WmE4dDBQcDJqaFJla2dLOWtKVkt4UWxsSTdGZm1WbFVjcjc1ejNWbmE5bkpNTm1McW84T2RMWENvSkJGeUstRkE3aUxBdnVtRk1RZnVMOHIxMjRNUQ?oc=5",
+      "description": "א-סימטריה בהעברת שינויים במחיר הסיטונאי אל המחיר לצרכן בקמעונאות המזון בישראל רשות התחרות &nbsp;&nbsp; GOV.IL",
+      "publishedAt": "2026-12-29T08:57:25.000Z",
+      "source": "GOV.IL",
+      "feed": "gov.il",
+      "topics": [
+        "food"
+      ],
+      "priority": 1
+    },
+    {
+      "title": "השר לשעבר כחלון: \"שמעתי שרוצים להעלות את המע\"מ, זו טעות גדולה\" - תקשורת ומדיה - TheMarker - TheMarker",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNd1p4Umc5RmEtTENOZ1paMy1TT3Q4LTNmTG4zR0lHWmxQa1FKSG9xTi1UVU9TcnI3dTlrUzRaYXdZY05aNXBrQTM4ckV4Z2thY2EtZTZTY0NFZHc0TFBqOVVoV0dUbXBlUW5VeEhSWW5NVVdZUHc1bjVtSTJmaVJMNWtnblhUTW5XeDNaTjktanlUZlFYR2MtMGNNaXBmTGo2bGRXMEFhVUF5bU0?oc=5",
+      "description": "השר לשעבר כחלון: \"שמעתי שרוצים להעלות את המע\"מ, זו טעות גדולה\" - תקשורת ומדיה - TheMarker &nbsp;&nbsp; TheMarker",
+      "publishedAt": "2026-12-28T09:43:00.000Z",
+      "source": "TheMarker",
+      "feed": "TheMarker",
+      "topics": [
+        "shopping"
+      ],
+      "priority": 1
+    },
+    {
+      "title": "שר האוצר לשעבר כחלון על הכוונה להעלות את המע\"מ: \"השם ישמור, טעות גדולה\" - Ynet",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5nMEI4YTY3M3Y5ZHFCNnp6Y2RYUzhSUmtSZWhOcTlkM1VZZkQ0a3pIZmdqVW5yT0JTdFpKa2NiTDFycnF3VWVKSHhEdndwUV9lQ05pX082MGc2M1M3N0E?oc=5",
+      "description": "שר האוצר לשעבר כחלון על הכוונה להעלות את המע\"מ: \"השם ישמור, טעות גדולה\" &nbsp;&nbsp; Ynet",
+      "publishedAt": "2026-12-28T09:30:32.000Z",
+      "source": "Ynet",
+      "feed": "Ynet news search",
+      "topics": [
+        "shopping"
+      ],
+      "priority": 1
+    }
+  ]
+}
