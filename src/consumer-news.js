@@ -181,6 +181,8 @@ export function render(e, products, now = new Date()) {
   for (const p of products) {
     lines.push(p.emoji + ' <a href="' + esc(p.url) + '">' + esc(p.label) + '</a>: <b>₪' + Number(p.price).toFixed(2) + '</b>');
   }
+  lines.push('', 'שתפו עם מי שצריך לחסוך.');
+  lines.push('https://t.me/israelfinds');
   lines.push('', '📰 <a href="' + esc(e.source.url) + '">לכתבה המלאה ב' + esc(e.source.name) + '</a>');
   lines.push('<i>המחירים נבדקו ב-' + d + '.' + m + '.' + y + ' ועשויים להשתנות לפי הדגם והזמן. ייתכנו עלויות משלוח. קישורי המוצרים הם קישורי שותפים.</i>');
   const text = lines.join('\n');

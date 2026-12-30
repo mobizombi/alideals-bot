@@ -5,6 +5,10 @@ on:
     - cron: '23 5 * * 0,2,4'
     - cron: '17 12 * * 0,2,4'
     - cron: '43 15 * * 0,2,4'
+    # Weekly member-count log, Sunday morning Israel time.
+    - cron: '11 6 * * 0'
+    # Weekly top deals roundup, Thursday evening Israel time.
+    - cron: '23 16 * * 4'
   workflow_dispatch:
     inputs:
       mode:
@@ -12,7 +16,7 @@ on:
         required: false
         default: discover
         type: choice
-        options: [discover, products, preview, publish, auto]
+        options: [discover, products, preview, publish, auto, audit, members, channel-preview, channel-apply, top-preview, top-publish]
       post_id:
         description: 'Queue entry id (preview/publish)'
         required: false
@@ -45,7 +49,7 @@ jobs:
       TARGET_CURRENCY: ILS
       SHIP_TO_COUNTRY: IL
       MAX_PRICE: '120'
-      MODE: ${{ github.event_name == 'schedule' && 'auto' || github.event.inputs.mode || 'discover' }}
+      MODE: ${{ github.event_name == 'schedule' && (github.event.schedule == '11 6 * * 0' && 'members' || github.event.schedule == '23 16 * * 4' && 'top-publish' || 'auto') || github.event.inputs.mode || 'discover' }}
       POST_ID: ${{ github.event.inputs.post_id }}
       KEYWORDS_INPUT: ${{ github.event.inputs.keywords }}
       DETAIL_TEST: '1'
@@ -59,7 +63,15 @@ jobs:
       - run: npm ci
       - run: node test/consumer-news.mjs
       - name: Discover, preview or reserve a post
+        if: ${{ !contains(fromJSON('["audit","members","channel-preview","channel-apply","top-preview","top-publish"]'), env.MODE) }}
         run: node src/consumer-news.js "$MODE"
+      - name: Channel growth task
+        if: ${{ contains(fromJSON('["audit","members","channel-preview","channel-apply","top-preview","top-publish"]'), env.MODE) }}
+        run: node src/growth.js "$MODE"
+      - name: Weekly member count
+        if: ${{ env.MODE == 'auto' }}
+        continue-on-error: true
+        run: node src/growth.js members
       - name: Save candidates and reserve publication
         run: scripts/consumer-news-save.sh
       - name: Send reserved post to Telegram
