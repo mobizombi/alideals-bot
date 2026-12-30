@@ -127,7 +127,7 @@ async function improve({ apply }) {
   const bot = admins.find(a => a.user?.id === me.id);
   const chat = await tg('getChat', { chat_id: config.telegram.channel });
   const title = 'מציאון | דילים, מבצעים וחיסכון';
-  const description = 'דילים, מבצעים וחיסכון מאליאקספרס ומאמזון, עם משלוח לישראל. כל יום מבחר מסונן, וגם חדשות צרכנות וטיפים לחיסכון. הצטרפו בחינם. קישורי שותפים.';
+  const description = 'דילים, מבצעים וחיסכון מאליאקספרס ומאמזון, עם משלוח לישראל. מבחר מסונן כל יום, וגם חדשות צרכנות. הצטרפו בחינם. I earn from qualifying purchases through Amazon Associates.';
   summary('Current title: ' + chat.title);
   summary('Current description: ' + (chat.description || '(empty)'));
   summary('Proposed title: ' + title);
