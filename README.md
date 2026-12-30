@@ -102,3 +102,7 @@ test/selftest.mjs offline tests (signing, caption, filters)
 ```
 
 Run the offline tests anytime with `node test/selftest.mjs`.
+
+## Consumer news
+
+See [CONSUMER-NEWS.md](CONSUMER-NEWS.md) for the Sunday, Tuesday and Thursday consumer-news posts.

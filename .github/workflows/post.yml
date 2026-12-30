@@ -181,8 +181,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: scripts/relay.sh handoff
 
-# (registered 1782905506)
-
       - name: Finish: check consumer news workflow
         continue-on-error: true
         if: ${{ always() }}
