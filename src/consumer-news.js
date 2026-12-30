@@ -5,7 +5,24 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { config } from './config.js';
-import { queryProducts, queryHotProducts, queryProductDetails, generateAffiliateLink } from './aliexpress.js';
+import * as aliApi from './aliexpress.js';
+
+// The AliExpress API occasionally rate-limits requests for a short time.
+function retrying(fn) {
+  return async (...args) => {
+    for (let attempt = 0; ; attempt++) {
+      try { return await fn(...args); }
+      catch (e) {
+        if (attempt >= 3 || !/ApiCallLimit|frequency exceeds|limit/i.test(e.message)) throw e;
+        await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+      }
+    }
+  };
+}
+const queryProducts = retrying(aliApi.queryProducts);
+const queryHotProducts = retrying(aliApi.queryHotProducts);
+const queryProductDetails = retrying(aliApi.queryProductDetails);
+const generateAffiliateLink = retrying(aliApi.generateAffiliateLink);
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'data', 'consumer-news');
@@ -149,6 +166,7 @@ async function chooseProducts(entry, history) {
       break;
     }
   }
+  if (entry.requireAllProducts && chosen.length !== entry.products.length) throw new Error('Not all reviewed products are available; nothing published.');
   if (chosen.length < 2) throw new Error('Fewer than 2 suitable products with affiliate links; nothing published.');
   return chosen;
 }
