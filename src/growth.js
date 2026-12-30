@@ -180,13 +180,17 @@ function viewsNumber(s) {
 async function topDeals({ apply }) {
   const deals = loadJson(path.join(root, 'data', 'deals.json'), { deals: [] }).deals || [];
   const since = Date.now() - 7 * 86400000;
-  const week = deals.filter(d => d.postedAt && Date.parse(d.postedAt) >= since && d.source !== 'amazon' && d.url && d.title && d.price > 0);
+  const skip = /דנטל|שיניים|ילדים|נוער|תינוק|ילד /;
+  const week = deals.filter(d => d.postedAt && Date.parse(d.postedAt) >= since && d.source !== 'amazon' && d.url && d.title && d.price > 0 && !skip.test(d.title));
   const score = d => (d.discount || 0) * 2 + Math.min(d.orders || 0, 20000) / 400 + ((d.rating || 0) >= 95 ? 15 : 0);
   const picked = [...week].sort((a, b) => score(b) - score(a)).slice(0, 5);
   if (picked.length < 3) throw new Error('Not enough deals from the last 7 days for a top 5.');
   const lines = ['<b>5 הדילים הבולטים של השבוע</b>', '', 'ריכזנו את הדילים שבלטו השבוע במציאון:', ''];
   picked.forEach((d, i) => {
-    const title = String(d.title).replace(/\s+/g, ' ').trim().slice(0, 70);
+    const raw = String(d.title).replace(/\s+/g, ' ').trim();
+    const cut = raw.length > 68 ? raw.slice(0, 68) : raw;
+    const sp = cut.lastIndexOf(' ');
+    const title = (raw.length > 68 ? (sp > 40 ? cut.slice(0, sp) : cut) : cut).replace(/[\s,.;:]+$/, '') + (raw.length > 68 ? '…' : '');
     const disc = d.discount ? ' (-' + d.discount + '%)' : '';
     lines.push((i + 1) + '. <a href="' + d.url + '">' + title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</a>');
     lines.push('₪' + Number(d.price).toFixed(2) + disc);

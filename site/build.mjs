@@ -89,8 +89,8 @@ const dealGrid = (list) =>
     : `<p class="empty">דילים חדשים בדרך. בינתיים, <a href="${TG_URL}">הצטרפו לערוץ</a>.</p>`;
 
 const tgBox = (title = 'רוצים את הדילים לפני כולם?') => `<aside class="tg">
-  <div><strong>${title}</strong><p>כל יום עולים לערוץ הטלגרם שלנו דילים חדשים שעברו סינון לפי הנחה, דירוג ומספר הזמנות.</p></div>
-  <a class="btn btn-tg" href="${TG_URL}" target="_blank" rel="noopener">הצטרפו לערוץ בטלגרם</a>
+  <div><strong>${title}</strong><p>בערוץ עולים כל יום דילים ומבצעים שעברו סינון, וגם חדשות צרכנות וטיפים לחיסכון. ההצטרפות חינם. שתפו את הערוץ עם מי שאוהב למצוא מחיר טוב.</p></div>
+  <a class="btn btn-tg" href="${TG_URL}" target="_blank" rel="noopener">הצטרפו לערוץ מציאון בטלגרם</a>
 </aside>`;
 
 const guideCard = (g) => `<a class="guide-card" href="${href(`guides/${g.slug}/`)}">
@@ -174,7 +174,7 @@ const add = (p, html) => pages.push({ p, html });
   <h1>הדילים הכי שווים מעליאקספרס,<br>נבחרים בשבילכם כל יום</h1>
   <p>אנחנו סורקים אלפי מוצרים ומעלים רק את מה שעבר סינון: הנחה של 40% ומעלה, דירוג גבוה והרבה קונים מרוצים. בלי חיפושים, בלי הפתעות.</p>
   <div class="hero-cta">
-    <a class="btn btn-tg" href="${TG_URL}" target="_blank" rel="noopener">הצטרפו לערוץ בטלגרם</a>
+    <a class="btn btn-tg" href="${TG_URL}" target="_blank" rel="noopener">הצטרפו לערוץ מציאון בטלגרם</a>
     <a class="btn btn-ghost" href="${href('guides/how-to-buy-aliexpress-israel/')}">איך קונים באליאקספרס בלי להתאכזב</a>
   </div>
 </section>
