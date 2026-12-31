@@ -1,0 +1,19 @@
+name: Check workflow files
+# Separate file on purpose: it still runs and reports when post.yml itself is broken.
+on:
+  push:
+    paths: ['.github/workflows/**', 'scripts/check-workflows.rb', 'test/check-workflows.sh']
+  pull_request:
+    paths: ['.github/workflows/**', 'scripts/check-workflows.rb', 'test/check-workflows.sh']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: ruby scripts/check-workflows.rb
+      - run: bash test/check-workflows.sh

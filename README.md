@@ -103,6 +103,8 @@ test/selftest.mjs offline tests (signing, caption, filters)
 
 Run the offline tests anytime with `node test/selftest.mjs`.
 
+Before editing `.github/workflows/`, turn on the push check once per clone: `git config core.hooksPath .githooks`. It stops a push when a workflow file is broken. Run it by hand with `ruby scripts/check-workflows.rb`. The same check runs on GitHub (`check.yml`).
+
 ## Consumer news
 
 See [CONSUMER-NEWS.md](CONSUMER-NEWS.md) for the Sunday, Tuesday and Thursday consumer-news posts.
