@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-30",
-  "collectedAt": "2026-12-30T07:59:54.319Z",
+  "date": "2026-12-31",
+  "collectedAt": "2026-12-31T09:30:52.098Z",
   "note": "Unverified discovery list. Open and verify the original article before writing a post.",
   "feeds": [
     {
@@ -13,27 +13,81 @@
     },
     {
       "name": "Globes news search",
-      "count": 31
+      "count": 91
     },
     {
       "name": "Ynet news search",
-      "count": 42
+      "count": 41
     },
     {
       "name": "TheMarker",
-      "count": 87
+      "count": 100
     },
     {
       "name": "Calcalist",
-      "count": 0,
-      "error": "HTTP 503"
+      "count": 32
     },
     {
       "name": "gov.il",
-      "count": 71
+      "count": 74
     }
   ],
   "candidates": [
+    {
+      "title": "ההתייקרויות של 2027 | המע\"מ יישאר 18%, אבל מה יקרה לחשבונות שלכם ממחר? - מדיניות כלכלית - TheMarker - TheMarker",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPejM0Z3FxTExVemFRYXVKR2JVdnhvOHV3R0M2WFRxRGhWMjJjM21WRWUzdlJGWFNHZVYwRHhWYV9LWm1ndjF3UEVJMGtSejVNam11X2tjQ0xhaGZrTkpPdVNwbHA1cFhMTGFWMl92SDMtX1BLc3JyVlAzN2tpVV9GM3QwRmVid2t2RUV1S1ZxajBrZ3dDS09ScGMtdVRCenZHMXNHeURPRlFSb3YxcjM2aGpqSQ?oc=5",
+      "description": "ההתייקרויות של 2027 | המע\"מ יישאר 18%, אבל מה יקרה לחשבונות שלכם ממחר? - מדיניות כלכלית - TheMarker &nbsp;&nbsp; TheMarker",
+      "publishedAt": "2026-12-31T04:09:00.000Z",
+      "source": "TheMarker",
+      "feed": "TheMarker",
+      "topics": [
+        "food",
+        "shopping",
+        "bills"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "שורה של התייקרויות במים, בחשמל ובארנונה; גם הדלק עולה ל-7.77 שקל לליטר - Ynet",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBDVE13Sl9Ed2htMHlIZHFuT1NxY3gyQjRyS2h3Y0k2RG5MT2R6bnlNVEtuNEVjUWRfMFpRbGF4NWNqZGJKb09GU2VCRUx3NVh1QWNVUExPUlZ5UWdZYjd6SjF3?oc=5",
+      "description": "שורה של התייקרויות במים, בחשמל ובארנונה; גם הדלק עולה ל-7.77 שקל לליטר &nbsp;&nbsp; Ynet",
+      "publishedAt": "2026-12-30T22:00:00.000Z",
+      "source": "Ynet",
+      "feed": "Ynet news search",
+      "topics": [
+        "energy",
+        "food",
+        "transport",
+        "bills"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "דחיית ההתייקרות בתחבורה הציבורית תעלה כ–200 מיליון שקל; נבחנת הוזלה - TheMarker",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQcEFpNWswSm1YUy1xaUJyX2lmS1JYeDN2Y3dfX1NTYUpleEVXNlJWNjJRYVdjN0dQVHBLa2lHWTRhMmpBNFE5UW9GOVdabTlLRXlXYktYMTl5ejVyMXVvNWY4U002NDZQa05uZXZlZ1hiOGNYOWhPUllIM3RRQTVSRnBMaVNaRTBCdGdsaEdaOWNSUTVOcmgtd3BSMTdhOXBWS05rY1dLZWowOGJR?oc=5",
+      "description": "דחיית ההתייקרות בתחבורה הציבורית תעלה כ–200 מיליון שקל; נבחנת הוזלה &nbsp;&nbsp; TheMarker",
+      "publishedAt": "2026-12-30T08:52:00.000Z",
+      "source": "TheMarker",
+      "feed": "TheMarker",
+      "topics": [
+        "food",
+        "transport"
+      ],
+      "priority": 5
+    },
+    {
+      "title": "נבלמה ההתייקרות הצפויה בינואר: מחיר הנסיעה באוטובוס יישאר 8 שקלים - כלכליסט",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA1NlZTdU9wMXJPYTZqMkR4T05TWjAwb2dXRUZuWFM2bjNJcF9Rdlk5ZjBqMnhJLTUtTGc5WFQ2N0c0LVM2cWFjdW9xUFJCeTBycVY0LXczc3hsclI5SFpoNGppdzNUZUs3dDlr?oc=5",
+      "description": "נבלמה ההתייקרות הצפויה בינואר: מחיר הנסיעה באוטובוס יישאר 8 שקלים &nbsp;&nbsp; כלכליסט",
+      "publishedAt": "2026-12-29T12:15:00.000Z",
+      "source": "כלכליסט",
+      "feed": "Calcalist",
+      "topics": [
+        "food",
+        "transport"
+      ],
+      "priority": 5
+    },
     {
       "title": "בעלות של 150 מיליון שקל: נדחתה התייקרות התחבורה הציבורית - גלובס",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBFUXZMVGNXdVpMTXJZWWRQcGJPVW5lcFRZdUpLbUlPWF9vaVhXVm5kVmhNTnVuNUJSMHZTYlVPMlVvaVZUeWg5TjNQR2NKNVFnaTYyaHBCc3JUNHdreDZMQ0NJN3FJMmJz?oc=5",
@@ -87,95 +141,40 @@
       "priority": 5
     },
     {
-      "title": "Sección: . | צרכנות וקניות - GOV.IL",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9GQU9HTy1sSHFGYWI4OFpaUWRfZ19laDB3WlMzblh1M01OZU9raW1fZVVYd2pweTJiRkZXM2Q4UlhGWlU2eFpkY3lzeEh4NVBxUVdFRDdDY2ZXVUkyTDJBWmplT1JQVzhHOG5objh1T1FSS2E4bUlN?oc=5",
-      "description": "Sección: . | צרכנות וקניות &nbsp;&nbsp; GOV.IL",
-      "publishedAt": "2026-12-28T09:12:01.000Z",
-      "source": "GOV.IL",
-      "feed": "gov.il",
-      "topics": [
-        "food",
-        "shopping"
-      ],
-      "priority": 5
-    },
-    {
-      "title": "المساق: צרכנות וקניות، القسم - GOV.IL",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5nUGp0Q05IWnpKUlhHMzNHX3ZOZmx6QWNXcHNuQVIyaTRoTi1VWTI4RkVUdzRWcVhodkVreVlQRlRIT1ZfTUZqaUg3bzlLR3pzaXl6UXRFdnI4eENxd2l4N0lnNlYtSGw1UmxWLXpfSEl6ZEp3d3V3?oc=5",
-      "description": "المساق: צרכנות וקניות، القسم &nbsp;&nbsp; GOV.IL",
-      "publishedAt": "2026-12-28T04:10:16.000Z",
-      "source": "GOV.IL",
-      "feed": "gov.il",
-      "topics": [
-        "food",
-        "shopping"
-      ],
-      "priority": 5
-    },
-    {
-      "title": "קורס: צרכנות וקניות - GOV.IL",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9UbUx1RFRsY1RnQkJYVlVCTnZXODFmRjN5U0I2dEF6TlpzYnIxcEpyT3VjelZsOXlHR0dxX3BscXJkb21MTFZHTHZiZ3A3ZHhleHpGdFcxdkJ5b3dza1Vza05nVjAwZy1TM0hYQmNYenhlZw?oc=5",
-      "description": "קורס: צרכנות וקניות &nbsp;&nbsp; GOV.IL",
-      "publishedAt": "2026-12-28T03:47:58.000Z",
-      "source": "GOV.IL",
-      "feed": "gov.il",
-      "topics": [
-        "food",
-        "shopping"
-      ],
-      "priority": 5
-    },
-    {
-      "title": "Section : סרטוני קניות | צרכנות וקניות - GOV.IL",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5ybC12QUcxYnplbXVyeGY1UTY0dmxqbl9UMDFKMTlvVDJaRVBiVjU0UHNCUnF5b3ZoOVYxeHRqaUVTN1d6cEJEZTdpclFVN0Jlc3hWN0RXM0ItNjdYakFsM282c3h3OHloRXFCUE95czVHaW9sREsw?oc=5",
-      "description": "Section : סרטוני קניות | צרכנות וקניות &nbsp;&nbsp; GOV.IL",
-      "publishedAt": "2026-12-28T02:06:26.000Z",
-      "source": "GOV.IL",
-      "feed": "gov.il",
-      "topics": [
-        "food",
-        "shopping"
-      ],
-      "priority": 5
-    },
-    {
-      "title": "קורס: צרכנות וקניות, יחידת־הוראה: סרטוני קניות - gov.il",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB0ajJfbi16VTBKanh4bk5OdERUc1UyS0lIOXlJWXZPTDRYbDlZU2U4U3JyVVdrNmRvTGs0ZTk5bnFfTEpabEFaQmI5QkhiQ3o3UDc4b2ZCQW1lMm5WSmhjMlhja3hjd29DZjh3bw?oc=5",
-      "description": "קורס: צרכנות וקניות, יחידת־הוראה: סרטוני קניות &nbsp;&nbsp; gov.il",
-      "publishedAt": "2026-12-28T01:36:06.000Z",
-      "source": "gov.il",
-      "feed": "gov.il",
-      "topics": [
-        "food",
-        "shopping"
-      ],
-      "priority": 5
-    },
-    {
-      "title": "المقرر: צרכנות וקניות - GOV.IL",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5IWXZHZnRrajJoc2FORWJkNzZIdHNtTWRuY3dxc3VKODRGNVV2d0VxM0NlUmo0M3Yza3BfYUd6Yks3VUF4LUZ3YXFpdzNSNWZxZjYtS082ZWk2TF94VmstTDkta0NMV0xWX2FCUUxKM0JEZw?oc=5",
-      "description": "المقرر: צרכנות וקניות &nbsp;&nbsp; GOV.IL",
-      "publishedAt": "2026-12-28T01:33:46.000Z",
-      "source": "GOV.IL",
-      "feed": "gov.il",
-      "topics": [
-        "food",
-        "shopping"
-      ],
-      "priority": 5
-    },
-    {
-      "title": "ביטחון המזון לפני יוקר המחיה: כך השתנו סדרי העדיפויות במשרד החקלאות - Ynet",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9kWlVXZGVFdHB1Zy16dlc3cE5na1p6YTdUc1pSM0hoZ1RrYTJCeUZHR0NRclFQZFVJaGF4V0UwckIzWDloeWN1NWgyZFFWcnZGaXZSTG9BVWN0TEFYUE95LXpET0MxTU9kT3FfdmFB?oc=5",
-      "description": "ביטחון המזון לפני יוקר המחיה: כך השתנו סדרי העדיפויות במשרד החקלאות &nbsp;&nbsp; Ynet",
-      "publishedAt": "2026-12-27T20:56:00.000Z",
+      "title": "הדירות הוזלו, השכירות התייקרה: השנה שבה הכוח עבר לרוכשים",
+      "url": "https://www.ynet.co.il/economy/article/bjt11obqfxg",
+      "description": "מלאי של כ-85 אלף דירות חדשות שממתינות לקונים, ירידה במחירי הדירות והתגברות התחרות בין הקבלנים על הרוכשים: שנת 2026 שינתה את מאזן הכוחות בשוק הנדל\"ן. האם השתלם לחכות עם רכישת דירה, מדוע משפרי הדיור נקלעו למלכוד ואיך קרה שגם היתר בנייה כבר לא מבטיח שפרויקט פינוי בינוי ייצא לדרך?",
+      "publishedAt": "2026-12-31T05:14:52.000Z",
       "source": "Ynet",
-      "feed": "Ynet news search",
+      "feed": "Ynet",
       "topics": [
-        "food",
-        "bills"
+        "food"
       ],
-      "priority": 5
+      "priority": 4
+    },
+    {
+      "title": "מחר בחצות: הדלק יתייקר ב-16 אגורות ל-7.77 שקלים לליטר - כלכליסט",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE81Uy1HbXdkZjVyZ0NidVNWQkV4N2NTS2tNNUdBWXZUdWVQRDZsTFdqM2hLTVlQXzRuQlozYWJGT1VfcmMwMWw1VDFzWFpZQVdsY2padTBYd3I3Nm5kN2xhVmRaQlVXVjQ2?oc=5",
+      "description": "מחר בחצות: הדלק יתייקר ב-16 אגורות ל-7.77 שקלים לליטר &nbsp;&nbsp; כלכליסט",
+      "publishedAt": "2026-12-30T11:22:00.000Z",
+      "source": "כלכליסט",
+      "feed": "Calcalist",
+      "topics": [
+        "transport"
+      ],
+      "priority": 4
+    },
+    {
+      "title": "המע\"מ יעלה? מנהל רשות המסים דווקא מקווה שיירד ל–17% ב–2028 - קמעונות וצרכנות - TheMarker - TheMarker",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOcjkxSG1XS1FGT3F2WTRPNWN2V2J6WWJDRVdaWjFDTE5mbF9rSC1BUmJ5d1djcTJYN3pkOFI2Ni1EWFdvSGZMTXV1a2NjaDdKRHhWRE5yd3dDTGdxTk9VcVVJWXNCaUhSRUROcWU1TG56YVlqclJ2eEk3aWZvV3JBbmRoYkMwYmpjdjR3VFpXRWhiQVlBUDN0eWxHT0VlVzk0SHR6MQ?oc=5",
+      "description": "המע\"מ יעלה? מנהל רשות המסים דווקא מקווה שיירד ל–17% ב–2028 - קמעונות וצרכנות - TheMarker &nbsp;&nbsp; TheMarker",
+      "publishedAt": "2026-12-30T09:58:00.000Z",
+      "source": "TheMarker",
+      "feed": "TheMarker",
+      "topics": [
+        "shopping"
+      ],
+      "priority": 4
     },
     {
       "title": "נואשים למכור: הקבלנים חותכים עד 20% דרך מועדוני הצרכנות",
@@ -214,18 +213,6 @@
       "priority": 4
     },
     {
-      "title": "רשות התחרות: הורדות מחירים לא תמיד מגולגלות לצרכנים - Ynet",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5zbDJmeUZZVDNfZ1QwN2NRa1ZuWDk4NFdPd0UwNHR5Y2d5am9Cd05OZmVpMFhPZ3ZGNVdmbnVwUWk4NjVJOEd3WEg2TTZQVVp6THNvMS1zclRKX3phSkE?oc=5",
-      "description": "רשות התחרות: הורדות מחירים לא תמיד מגולגלות לצרכנים &nbsp;&nbsp; Ynet",
-      "publishedAt": "2026-12-29T07:55:36.000Z",
-      "source": "Ynet",
-      "feed": "Ynet news search",
-      "topics": [
-        "shopping"
-      ],
-      "priority": 4
-    },
-    {
       "title": "רשות התחרות בדקה: האם רשתות השיווק אחראיות ליוקר המחיה - גלובס",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1fRzBLR1dYeTVzakFIRVlkUFFVUkN5Z24zcXhaM0VRV3pES3hCSXpfV0dyalJpbkpxTl96WmZjTVVSLUJuRVF5dEd2bjM3OHZoYWQ2US1RWUpDN2Jac3kycnJ1UXVVU3pR?oc=5",
       "description": "רשות התחרות בדקה: האם רשתות השיווק אחראיות ליוקר המחיה &nbsp;&nbsp; גלובס",
@@ -238,24 +225,85 @@
       "priority": 4
     },
     {
-      "title": "יוקר המחיה? מכירות הסלולריים פרימיום שמחירם מעל 5,000 שקל זינקו ב-41% - YNET",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9zQ2pPVlRSN1FGdW92NWREUUR2al9CMGJZY3N6OTF3b3gwdTNSRWJUelo4WXRXdVJSU2c4T0NYVjJQTW95eUFlRVBncnp4N0V6YXl3OWFmZC1DZnhSdlJ2UXdB?oc=5",
-      "description": "יוקר המחיה? מכירות הסלולריים פרימיום שמחירם מעל 5,000 שקל זינקו ב-41% &nbsp;&nbsp; YNET",
-      "publishedAt": "2026-12-27T22:00:00.000Z",
-      "source": "YNET",
+      "title": "רשות התחרות: הורדות מחירים לא תמיד מגולגלות לצרכנים - Ynet",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5zbDJmeUZZVDNfZ1QwN2NRa1ZuWDk4NFdPd0UwNHR5Y2d5am9Cd05OZmVpMFhPZ3ZGNVdmbnVwUWk4NjVJOEd3WEg2TTZQVVp6THNvMS1zclRKX3phSkE?oc=5",
+      "description": "רשות התחרות: הורדות מחירים לא תמיד מגולגלות לצרכנים &nbsp;&nbsp; Ynet",
+      "publishedAt": "2026-12-28T21:55:00.000Z",
+      "source": "Ynet",
       "feed": "Ynet news search",
       "topics": [
-        "bills"
+        "shopping"
       ],
       "priority": 4
     },
     {
-      "title": "אנשי השנה: השירות כזכות ולא כמחויבות - \"החשמל כאוויר לנשימה\"",
-      "url": "https://www.ynet.co.il/economy/article/hj233ilxql",
-      "description": "מנכ\"ל חברת החשמל, מאיר שפיגלר, בראיון ללא מעצורים על תרחישי העלטה שהתבדו, רפורמת תעריפי החשמל שלא מגיעה עד לכיס של האזרחים, המאבק בבירוקרטיה וברגולציה, התפקיד המשמעותי שמילאה חברת החשמל במלחמת חרבות ברזל ועל ההישגים המשמעותיים בתחום המקצועי והאנושי. מאת: סער לוי",
-      "publishedAt": "2026-12-30T04:00:00.000Z",
+      "title": "יבואני הרכב מעלים מחירים: עוד לפני המס, גם על מלאי קיים - כלכליסט",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9kLVNEWldzNzVfZHNoTTdtREhPQ05URUVfTVNnMFJkS2NfZ0JaYzlMNzdZRTFSdGR1VHBzRV8xQ1dGUUFEcEREcjI2Rjg4Y3N2a01sY2JQYmxHWGQxUmlnbVBEOXNsLUdFQ3R4cmJn?oc=5",
+      "description": "יבואני הרכב מעלים מחירים: עוד לפני המס, גם על מלאי קיים &nbsp;&nbsp; כלכליסט",
+      "publishedAt": "2026-12-29T11:07:00.000Z",
+      "source": "כלכליסט",
+      "feed": "Calcalist",
+      "topics": [
+        "transport",
+        "shopping"
+      ],
+      "priority": 2
+    },
+    {
+      "title": "שלוש עסקאות ענק בחודשיים: ההימור של חברות האנרגיה באירופה",
+      "url": "https://www.globes.co.il/news/article.aspx?did=1001569689#utm_source=RSS",
+      "description": "בתוך חודש וחצי חתמו אנלייט, נופר וזפירוס (דוראל) על רכישות ענק ביבשת &#8226; הסיבות להימור של חברות האנרגיות המתחדשות: השאיפה האירופית לעצמאות אנרגטית, הזינוק בביקוש לחשמל מחוות השרתים והפערים האדירים במחירי החשמל שמייצרים רווחי עתק למתקני אגירה",
+      "publishedAt": "2026-12-31T09:10:00.000Z",
+      "source": "Globes",
+      "feed": "Globes",
+      "topics": [
+        "energy"
+      ],
+      "priority": 1
+    },
+    {
+      "title": "עוד לפני מקדונלד'ס: הרשת שהמציאה את ההמבורגר כמזון מהיר",
+      "url": "https://www.ynet.co.il/economy/article/syaqh4fg7g",
+      "description": "ההמבורגר לא תמיד היה ארוחה משפחתית: ב-1921 הוא נחשב אוכל לפועלים עניים, עד שבילי אינגרם וולטר אנדרסון פתחו בוויצ'יטה את ווייט קאסל ומכרו מיני-המבורגרים ב-5 סנט ליחידה. הם הפכו אותו למוצר אחיד וצפוי, סללו את הדרך למקדונלד'ס, בזכות אובססיה לניקיון, למהירות ולפרטים הקטנים, ויצרו את תבנית המזון המהיר המודרני שהצרכנים עדיין מעדיפים על פני כל מנה אחרת כיום",
+      "publishedAt": "2026-12-31T05:10:41.000Z",
       "source": "Ynet",
       "feed": "Ynet",
+      "topics": [
+        "food"
+      ],
+      "priority": 1
+    },
+    {
+      "title": "מחיר הדלק בינואר 2027 יעלה ב-16 אגורות לליטר - גלובס",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9XREhBUlVoX05lUXIzcTF3a1IzTzVuLUVGU1VGSV92d1d2Y1lNUHg1WHJoaHQybGdaTTR4MWQtUk5mQXFMNHVzVnBjNXItblBjUmt1WlR0c3kycTVfWFBCNHNJak96M0VM?oc=5",
+      "description": "מחיר הדלק בינואר 2027 יעלה ב-16 אגורות לליטר &nbsp;&nbsp; גלובס",
+      "publishedAt": "2026-12-30T12:38:13.000Z",
+      "source": "גלובס",
+      "feed": "Globes news search",
+      "topics": [
+        "transport"
+      ],
+      "priority": 1
+    },
+    {
+      "title": "הלילה בחצות: מחיר הדלק יעלה ל-7.77 שקלים לליטר",
+      "url": "https://www.ynet.co.il/economy/article/sjr3mmff7g",
+      "description": "מחיר ליטר בנזין 95 בשירות עצמי יעלה ב-16 אגורות, לעומת 7.61 שקלים בדצמבר. המחיר בתחנות באילת (ללא מע\"מ) יעמוד על 6.58 שקלים",
+      "publishedAt": "2026-12-30T11:16:08.000Z",
+      "source": "Ynet",
+      "feed": "Ynet",
+      "topics": [
+        "transport"
+      ],
+      "priority": 1
+    },
+    {
+      "title": "בדרך לעליה במחירי החשמל? היעדר התחרות במשק הגז מסכן את הבטחון האנרגטי - כלכליסט",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1kUmowQ0FtcnZpUE1LSUswRlBGZWhQUlpncnpDMWJNNEQwX01PVDR2aFk0OWp6QWlUMEQ1di0xdUpBT0FQTnU3Rk4wejhpWDc1d3NnLXZXV0hlZHRzZTNQSW9hcFRVRzhQUWJZ?oc=5",
+      "description": "בדרך לעליה במחירי החשמל? היעדר התחרות במשק הגז מסכן את הבטחון האנרגטי &nbsp;&nbsp; כלכליסט",
+      "publishedAt": "2026-12-30T10:44:00.000Z",
+      "source": "כלכליסט",
+      "feed": "Calcalist",
       "topics": [
         "energy"
       ],
@@ -274,18 +322,6 @@
       "priority": 1
     },
     {
-      "title": "שרת האוצר: בניגוד לפרסומים - העלאת מע\"מ לא על הפרק - גלובס",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5rZmlzRnQxLW1pQmw0elI3eDI1ZjZEUXBnMHNHWi1HeXdKei1xSmE3Y0llT2VQRkZpRW9fdVZuSUZrTTc0NHpOdXp4NHVkVlBLQ0JaRDg3cTUydkdwUXBqZ2JrQ0E3bGNa?oc=5",
-      "description": "שרת האוצר: בניגוד לפרסומים - העלאת מע\"מ לא על הפרק &nbsp;&nbsp; גלובס",
-      "publishedAt": "2026-12-29T16:25:28.000Z",
-      "source": "גלובס",
-      "feed": "Globes news search",
-      "topics": [
-        "shopping"
-      ],
-      "priority": 1
-    },
-    {
       "title": "בניגוד לעצת הנגיד ובכירים באוצר: אבישר בן חורין החליטה לא להעלות את המע\"מ - Ynet",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBPMjM1QmgyX3dmQjhzcF9FdWhaaHlWUkppYU9EQVdrQTVRcmpSS0FpcElOTFNzLVFPSVVVeWk3bmU1VmZTd08xZDlIQ0pJVS0tOG94TjdtQjZzMVJ2YTdZ?oc=5",
       "description": "בניגוד לעצת הנגיד ובכירים באוצר: אבישר בן חורין החליטה לא להעלות את המע\"מ &nbsp;&nbsp; Ynet",
@@ -298,48 +334,12 @@
       "priority": 1
     },
     {
-      "title": "שרות האוצר והתחבורה הגיעו להסכמות: לא תהיה עלייה במחיר התחבורה הציבורית - Ynet",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5kYnlDSXFCS3dxVDZ6aXdfaTc2UDltUVFmSEJXczRydXRUQ3hSazdPWVdYdG1hMVVIRFZLSHNISGdsVkJVbmg5OGttUzlLRm8wQjRSX0piZVZtSTQtNkE?oc=5",
-      "description": "שרות האוצר והתחבורה הגיעו להסכמות: לא תהיה עלייה במחיר התחבורה הציבורית &nbsp;&nbsp; Ynet",
-      "publishedAt": "2026-12-29T11:38:43.000Z",
-      "source": "Ynet",
-      "feed": "Ynet news search",
-      "topics": [
-        "transport"
-      ],
-      "priority": 1
-    },
-    {
-      "title": "א-סימטריה בהעברת שינויים במחיר הסיטונאי אל המחיר לצרכן בקמעונאות המזון בישראל רשות התחרות - GOV.IL",
-      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBvRTh2MHdaN3czUTF1Q3hnUmNMcV8wRG82eWxic09OTEM5WmE4dDBQcDJqaFJla2dLOWtKVkt4UWxsSTdGZm1WbFVjcjc1ejNWbmE5bkpNTm1McW84T2RMWENvSkJGeUstRkE3aUxBdnVtRk1RZnVMOHIxMjRNUQ?oc=5",
-      "description": "א-סימטריה בהעברת שינויים במחיר הסיטונאי אל המחיר לצרכן בקמעונאות המזון בישראל רשות התחרות &nbsp;&nbsp; GOV.IL",
-      "publishedAt": "2026-12-29T08:57:25.000Z",
-      "source": "GOV.IL",
-      "feed": "gov.il",
-      "topics": [
-        "food"
-      ],
-      "priority": 1
-    },
-    {
-      "title": "השר לשעבר כחלון: \"שמעתי שרוצים להעלות את המע\"מ, זו טעות גדולה\" - תקשורת ומדיה - TheMarker - TheMarker",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNd1p4Umc5RmEtTENOZ1paMy1TT3Q4LTNmTG4zR0lHWmxQa1FKSG9xTi1UVU9TcnI3dTlrUzRaYXdZY05aNXBrQTM4ckV4Z2thY2EtZTZTY0NFZHc0TFBqOVVoV0dUbXBlUW5VeEhSWW5NVVdZUHc1bjVtSTJmaVJMNWtnblhUTW5XeDNaTjktanlUZlFYR2MtMGNNaXBmTGo2bGRXMEFhVUF5bU0?oc=5",
-      "description": "השר לשעבר כחלון: \"שמעתי שרוצים להעלות את המע\"מ, זו טעות גדולה\" - תקשורת ומדיה - TheMarker &nbsp;&nbsp; TheMarker",
-      "publishedAt": "2026-12-28T09:43:00.000Z",
-      "source": "TheMarker",
-      "feed": "TheMarker",
-      "topics": [
-        "shopping"
-      ],
-      "priority": 1
-    },
-    {
-      "title": "שר האוצר לשעבר כחלון על הכוונה להעלות את המע\"מ: \"השם ישמור, טעות גדולה\" - Ynet",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5nMEI4YTY3M3Y5ZHFCNnp6Y2RYUzhSUmtSZWhOcTlkM1VZZkQ0a3pIZmdqVW5yT0JTdFpKa2NiTDFycnF3VWVKSHhEdndwUV9lQ05pX082MGc2M1M3N0E?oc=5",
-      "description": "שר האוצר לשעבר כחלון על הכוונה להעלות את המע\"מ: \"השם ישמור, טעות גדולה\" &nbsp;&nbsp; Ynet",
-      "publishedAt": "2026-12-28T09:30:32.000Z",
-      "source": "Ynet",
-      "feed": "Ynet news search",
+      "title": "שרת האוצר מודיעה: בניגוד לפרסומים - העלאת מע\"מ לא על הפרק - גלובס",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5rZmlzRnQxLW1pQmw0elI3eDI1ZjZEUXBnMHNHWi1HeXdKei1xSmE3Y0llT2VQRkZpRW9fdVZuSUZrTTc0NHpOdXp4NHVkVlBLQ0JaRDg3cTUydkdwUXBqZ2JrQ0E3bGNa?oc=5",
+      "description": "שרת האוצר מודיעה: בניגוד לפרסומים - העלאת מע\"מ לא על הפרק &nbsp;&nbsp; גלובס",
+      "publishedAt": "2026-12-29T14:59:08.000Z",
+      "source": "גלובס",
+      "feed": "Globes news search",
       "topics": [
         "shopping"
       ],
