@@ -183,6 +183,12 @@ export function missedFromPreviousSlot(slot, now = new Date(), deals = null) {
   return Math.min(max, Math.max(0, prev.quota - done));
 }
 
+/** Minutes still to wait so two posts are never closer than POST_MIN_GAP_MINUTES, also across runs. */
+export function gapSinceLastPost(now = new Date(), deals = null) {
+  const last = Math.max(0, ...(deals || loadDeals()).map((d) => Date.parse(d.postedAt) || 0));
+  return Math.max(0, Math.ceil(config.posting.minGapMinutes - (now - last) / 60000));
+}
+
 /** Minutes left until the slot closes. */
 function minutesLeft(slot, now = new Date()) {
   const { hour, minute } = localParts(now);
@@ -229,6 +235,13 @@ export async function runSlots() {
   console.log(`[${stamp}] slot ${slot.start}-${slot.end} quota ${slot.quota} + catch-up ${catchup}, remaining ${remaining}.`);
   let posted = 0;
   let misses = 0;
+  // A queued run starts seconds after the previous one ends and used to post right behind it.
+  const wait = remaining > 0 ? gapSinceLastPost() : 0;
+  if (wait >= minutesLeft(slot)) {
+    if (remaining > 0) console.log(`  last post was too recent and the slot closes first; ${remaining} left for catch-up.`);
+    return 0;
+  }
+  if (wait > 0) await sleep(wait * 60 * 1000);
   while (remaining > 0 && minutesLeft(slot) > 0 && misses < 3) {
     const n = await runOnce(1, { force: true, source: 'ali' });
     if (n) { posted += n; remaining -= n; misses = 0; } else { misses += 1; }
@@ -239,6 +252,8 @@ export async function runSlots() {
     console.log(`  next post in ${gap} min (${remaining} left, ${left} min left in slot)`);
     await sleep(gap * 60 * 1000);
   }
+  // Failed fetches and failed posts keep the job green, so say it where the run list shows it.
+  if (misses >= 3) console.log(`::warning title=slot ended short::3 tries in a row posted nothing, ${remaining} deal(s) missing in slot ${slot.start}-${slot.end}`);
   console.log(`[${new Date().toISOString()}] slot done. posted ${posted} this run.`);
   return posted;
 }

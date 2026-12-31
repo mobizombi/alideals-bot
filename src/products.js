@@ -1,6 +1,6 @@
 import { config } from './config.js';
 import { queryHotProducts, queryProducts, generateAffiliateLink } from './aliexpress.js';
-import { wasPosted } from './store.js';
+import { wasPosted, looksLikeRecent } from './store.js';
 
 function pickKeyword() {
   const k = config.targeting.keywords;
@@ -26,6 +26,7 @@ function passesFilters(p) {
   if (minOrders != null && !(p.orders >= minOrders)) return false;
   if (requireLocalTitle && !hasLocalTitle(p.title)) return false;
   if (wasPosted(p.id)) return false;
+  if (looksLikeRecent(p)) return false;
   return true;
 }
 
